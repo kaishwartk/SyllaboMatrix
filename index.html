@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,181 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SyllaboMatrix</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f3f5fb;color:#202747}
-header{background:#252e55;color:white;padding:25px 18px}
-header h1{margin:0;font-size:27px}
-header p{color:#d9def5}
-main{padding:18px;max-width:800px;margin:auto}
-.card{background:white;padding:18px;border-radius:14px;margin:15px 0;box-shadow:0 3px 12px #0001}
-h2{color:#303c70}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd1df;border-radius:8px;font-size:15px}
-button{background:#384b96;color:white;border:0;padding:12px 17px;border-radius:8px;margin:5px 3px;cursor:pointer}
-button.secondary{background:#64708c}
-button.green{background:#168653}
-.hidden{display:none}
-.unit{background:#edf0fa;padding:12px;margin:10px 0;border-radius:9px}
-.topic{padding:9px;border-bottom:1px solid #ddd}
-small{color:#69738c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f5fb;color:#202747}header{background:#252e55;color:#fff;padding:25px 18px}header h1{margin:0;font-size:27px}header p{color:#d9def5}main{padding:18px;max-width:850px;margin:auto}.card{background:#fff;padding:18px;border-radius:14px;margin:15px 0;box-shadow:0 3px 12px #0001}h2{color:#303c70}input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd1df;border-radius:8px;font-size:15px}button{background:#384b96;color:#fff;border:0;padding:12px 17px;border-radius:8px;margin:5px 3px;cursor:pointer}.secondary{background:#64708c}.green{background:#168653}.hidden{display:none}.unit{background:#edf0fa;padding:12px;margin:10px 0;border-radius:9px}.topic{padding:10px;border-bottom:1px solid #ddd}.topic-grid{display:grid;grid-template-columns:1fr 90px 90px;gap:8px;align-items:center}.topic-grid input{margin:4px 0}.muted{color:#69738c;font-size:13px}.summary{background:#eef7f1;padding:12px;border-radius:9px;margin:12px 0}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.topic-grid{grid-template-columns:1fr 72px 72px}.topic-grid label{font-size:12px}.field-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-<h1>📚 SyllaboMatrix</h1>
-<p>An Intelligent Framework for Personalized Academic Workload Optimization</p>
-</header>
+<header><h1>📚 SyllaboMatrix</h1><p>An Intelligent Framework for Personalized Academic Workload Optimization</p></header>
 <main>
-<div class="card" id="home">
-<h2>Welcome to SyllaboMatrix</h2>
-<p>Smart Academic Workload Planner</p>
-<button onclick="show('teacher')">👩‍🏫 Teacher Portal</button>
-<button onclick="show('student')">🎓 Student Portal</button>
-</div>
-
-<div class="card hidden" id="teacher">
-<button class="secondary" onclick="show('home')">← Back</button>
-<h2>Teacher Dashboard</h2>
+<section class="card" id="home"><h2>Welcome to SyllaboMatrix</h2><p>Smart Academic Workload Planner</p><button onclick="show('teacher')">👩‍🏫 Teacher Portal</button><button onclick="show('student')">🎓 Student Portal</button></section>
+<section class="card hidden" id="teacher"><button class="secondary" onclick="show('home')">← Back</button><h2>Teacher Dashboard</h2>
 <label>Teacher Name</label><input id="teacherName" placeholder="Enter teacher name">
 <label>Subject</label><input id="subject" placeholder="Subject name">
 <label>Department</label><input id="department" placeholder="Department">
 <label>College Name</label><input id="college" placeholder="College name">
-<label>Total Hours</label><input id="hours" type="number" value="60">
 <label>Start Date</label><input id="startDate" type="date">
-<label>Upload Syllabus Photo</label>
-<input type="file" accept="image/*,.pdf" id="photo" onchange="previewFile()">
-<div id="preview"></div>
-<label>Paste or type syllabus topics (one topic per line)</label>
-<textarea id="syllabus" rows="8" placeholder="Unit 1: Introduction&#10;Data Analytics&#10;Types of Data&#10;Unit 2: Data Collection&#10;Primary Data&#10;Secondary Data"></textarea>
-<button onclick="generatePlan()">Generate Study Plan</button>
-</div>
-
-<div class="card hidden" id="student">
-<button class="secondary" onclick="show('home')">← Back</button>
-<h2>Student Portal</h2>
-<p>Explore the syllabus unit by unit.</p>
-<div id="studentUnits">Teacher has not added a syllabus yet.</div>
-</div>
-
-<div class="card hidden" id="results">
-<button class="secondary" onclick="show('teacher')">← Back</button>
-<h2>📅 Generated Workload Plan</h2>
-<div id="info"></div>
-<div id="plan"></div>
-<button class="green" onclick="downloadExcel()">⬇ Download Excel CSV</button>
-<button onclick="show('student')">View Student Portal</button>
-</div>
+<label>Upload Syllabus Photo / PDF (preview only)</label><input type="file" accept="image/*,.pdf" id="photo" onchange="previewFile()"><div id="preview"></div>
+<label>Paste or type syllabus (one topic per line; use Unit 1, Unit 2 headings)</label><textarea id="syllabus" rows="8" placeholder="Unit 1: Introduction&#10;Data Analytics&#10;Types of Data&#10;Unit 2: Data Collection&#10;Primary Data&#10;Secondary Data"></textarea>
+<button onclick="prepareTopicHours()">Set individual topic hours</button><div id="topicHoursEditor"></div><button class="green hidden" id="generateBtn" onclick="generatePlan()">Generate Study Plan</button>
+</section>
+<section class="card hidden" id="student"><button class="secondary" onclick="show('home')">← Back</button><h2>Student Portal</h2>
+<h3>Teacher's Published Syllabus</h3><div id="studentUnits">No teacher syllabus has been published on this browser yet.</div>
+<hr><h3>Enter your own syllabus</h3><label>Your Name (optional)</label><input id="studentName" placeholder="Enter your name"><label>Subject</label><input id="studentSubject" placeholder="Subject name"><label>Paste your syllabus (one topic per line; use Unit 1, Unit 2 headings)</label><textarea id="studentSyllabus" rows="7" placeholder="Unit 1: Basics&#10;Topic 1&#10;Topic 2&#10;Unit 2: Advanced topics&#10;Topic 3"></textarea><button class="green" onclick="saveStudentSyllabus()">Save My Syllabus</button><div id="studentSaved"></div>
+</section>
+<section class="card hidden" id="results"><button class="secondary" onclick="show('teacher')">← Back to Teacher</button><h2>📅 Generated Workload Plan</h2><div id="info"></div><div id="plan"></div><button class="green" onclick="downloadExcel()">⬇ Download Excel CSV</button><button onclick="publishTeacherSyllabus()">Publish syllabus to Student Portal</button><button onclick="show('student')">View Student Portal</button></section>
 </main>
-
 <script>
-let rows=[];
-let units=[];
-
-function show(id){
-['home','teacher','student','results'].forEach(x=>
-document.getElementById(x).classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-if(id==='student') renderStudent();
-}
-
-function previewFile(){
-let f=document.getElementById('photo').files[0];
-if(!f)return;
-if(f.type.startsWith('image/')){
-let url=URL.createObjectURL(f);
-document.getElementById('preview').innerHTML=
-'<img src="'+url+'" style="max-width:100%;border-radius:8px">';
-}else{
-document.getElementById('preview').innerText=f.name+' selected';
-}
-}
-
-function generatePlan(){
-let text=document.getElementById('syllabus').value.trim();
-let total=Number(document.getElementById('hours').value);
-let start=document.getElementById('startDate').value;
-if(!text||!total||total<1){
-alert('Enter syllabus topics and valid hours');return;
-}
-let lines=text.split('\n').map(x=>x.trim()).filter(Boolean);
-units=[];
-let current=null;
-lines.forEach(line=>{
-let match=line.match(/^unit\s*(\d+)/i);
-if(match){
-current={name:'Unit '+match[1],topics:[]};
-units.push(current);
-}else{
-if(!current){
-current={name:'Unit 1',topics:[]};units.push(current);
-}
-current.topics.push(line);
-}
-});
-units=units.filter(u=>u.topics.length);
-if(!units.length){alert('Enter topics');return;}
-let count=units.reduce((s,u)=>s+u.topics.length,0);
-let perTopic=total/count;
-let date=start?new Date(start+'T12:00:00'):new Date();
-rows=[];
-let day=0;
-units.forEach(u=>{
-u.topics.forEach(topic=>{
-let d=new Date(date);
-d.setDate(d.getDate()+day);
-rows.push({
-unit:u.name,topic:topic,
-hours:perTopic.toFixed(2),
-date:d.toISOString().slice(0,10)
-});
-day++;
-});
-});
-document.getElementById('info').innerHTML=
-'<p><b>Teacher:</b> '+escapeHTML(document.getElementById('teacherName').value)+
-'<br><b>Subject:</b> '+escapeHTML(document.getElementById('subject').value)+
-'<br><b>Department:</b> '+escapeHTML(document.getElementById('department').value)+
-'<br><b>College:</b> '+escapeHTML(document.getElementById('college').value)+
-'<br><b>Total Hours:</b> '+total+'</p>';
-document.getElementById('plan').innerHTML=rows.map(r=>
-'<div class="topic"><b>'+escapeHTML(r.unit)+'</b><br>'+
-escapeHTML(r.topic)+'<br><small>'+r.date+' | '+r.hours+' hours</small></div>'
-).join('');
-show('results');
-}
-
-function renderStudent(){
-document.getElementById('studentUnits').innerHTML=units.length?
-units.map(u=>'<div class="unit"><h3>'+escapeHTML(u.name)+'</h3>'+
-u.topics.map(t=>'<div class="topic">'+escapeHTML(t)+'</div>').join('')+
-'</div>').join(''):'Teacher has not added a syllabus yet.';
-}
-
-function escapeHTML(s){
-return String(s||'').replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-}
-
-function downloadExcel(){
-let data=[
-['Teacher Name','Subject','Department','College Name','Unit','Topic','Date','Hours'],
-...rows.map(r=>[
-document.getElementById('teacherName').value,
-document.getElementById('subject').value,
-document.getElementById('department').value,
-document.getElementById('college').value,
-r.unit,r.topic,r.date,r.hours
-])
-];
-let csv='\uFEFF'+data.map(row=>row.map(v=>
-'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-let blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
-let a=document.createElement('a');
-a.href=URL.createObjectURL(blob);
-a.download='SyllaboMatrix_Workload_Plan.csv';
-a.click();
-URL.revokeObjectURL(a.href);
-}
+let rows=[];let units=[];let teacherMeta={};
+const STORE_KEY='syllabomatrix_teacher_syllabus_v2';
+function show(id){['home','teacher','student','results'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='student')renderStudent();}
+function previewFile(){const f=document.getElementById('photo').files[0];if(!f)return;const p=document.getElementById('preview');if(f.type.startsWith('image/')){const url=URL.createObjectURL(f);p.innerHTML='<img src="'+url+'" style="max-width:100%;border-radius:8px">';}else p.textContent=f.name+' selected (the file is not uploaded to a server).';}
+function parseUnits(text){const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const parsed=[];let current=null;lines.forEach(line=>{const match=line.match(/^unit\s*(\d+)\s*[:.-]?\s*(.*)$/i);if(match){current={name:'Unit '+match[1]+(match[2]?' - '+match[2]:''),topics:[]};parsed.push(current);}else{if(!current){current={name:'Unit 1',topics:[]};parsed.push(current);}current.topics.push(line);}});return parsed.filter(u=>u.topics.length);}
+function prepareTopicHours(){const text=document.getElementById('syllabus').value.trim();if(!text){alert('Please enter the syllabus first.');return;}units=parseUnits(text);if(!units.length){alert('Please enter at least one topic under a unit.');return;}let html='<h3>Enter time for each topic</h3><p class="muted">Enter the time separately for every topic. Example: 1 hour and 30 minutes.</p>';let index=0;units.forEach((u,ui)=>{html+='<div class="unit"><b>'+escapeHTML(u.name)+'</b>';u.topics.forEach(topic=>{html+='<div class="topic"><div class="topic-grid"><div>'+escapeHTML(topic)+'</div><div><label class="muted">Hours</label><input type="number" min="0" step="1" value="0" id="h'+index+'"></div><div><label class="muted">Minutes</label><input type="number" min="0" max="59" step="1" value="0" id="m'+index+'"></div></div></div>';index++;});html+='</div>';});document.getElementById('topicHoursEditor').innerHTML=html;document.getElementById('generateBtn').classList.remove('hidden');}
+function generatePlan(){let idx=0;const start=document.getElementById('startDate').value;rows=[];let date=start?new Date(start+'T12:00:00'):new Date();for(const u of units){for(const topic of u.topics){const h=Number(document.getElementById('h'+idx).value||0);const m=Number(document.getElementById('m'+idx).value||0);if(!Number.isInteger(h)||h<0||!Number.isInteger(m)||m<0||m>59){alert('Please enter valid hours and minutes for every topic.');return;}const mins=h*60+m;if(mins<=0){alert('Please enter a time greater than zero for every topic.');return;}const d=new Date(date);d.setDate(d.getDate()+idx);rows.push({unit:u.name,topic,hours:h,minutes:m,totalMinutes:mins,date:d.toISOString().slice(0,10)});idx++;}}
+const total=rows.reduce((s,r)=>s+r.totalMinutes,0);teacherMeta={teacher:document.getElementById('teacherName').value,subject:document.getElementById('subject').value,department:document.getElementById('department').value,college:document.getElementById('college').value};let unitTotals={};rows.forEach(r=>unitTotals[r.unit]=(unitTotals[r.unit]||0)+r.totalMinutes);document.getElementById('info').innerHTML='<div class="summary"><b>Teacher:</b> '+escapeHTML(teacherMeta.teacher)+'<br><b>Subject:</b> '+escapeHTML(teacherMeta.subject)+'<br><b>Department:</b> '+escapeHTML(teacherMeta.department)+'<br><b>College:</b> '+escapeHTML(teacherMeta.college)+'<br><b>Subject Total:</b> '+formatMinutes(total)+'</div>'+Object.keys(unitTotals).map(u=>'<p><b>'+escapeHTML(u)+' Total:</b> '+formatMinutes(unitTotals[u])+'</p>').join('');document.getElementById('plan').innerHTML=rows.map(r=>'<div class="topic"><b>'+escapeHTML(r.unit)+'</b><br>'+escapeHTML(r.topic)+'<br><small>'+r.date+' | '+r.hours+' hr '+r.minutes+' min</small></div>').join('');show('results');}
+function publishTeacherSyllabus(){const payload={meta:teacherMeta,units:units.map(u=>({name:u.name,topics:u.topics.map(t=>{const r=rows.find(x=>x.unit===u.name&&x.topic===t);return {name:t,hours:r.hours,minutes:r.minutes};})}))};localStorage.setItem(STORE_KEY,JSON.stringify(payload));alert('Published on this browser. For students using other phones, a shared online database is needed.');}
+function renderStudent(){const raw=localStorage.getItem(STORE_KEY);const target=document.getElementById('studentUnits');if(!raw){target.textContent='No teacher syllabus has been published on this browser yet.';return;}try{const data=JSON.parse(raw);target.innerHTML='<p><b>Subject:</b> '+escapeHTML(data.meta?.subject||'')+'</p>'+data.units.map(u=>'<div class="unit"><h4>'+escapeHTML(u.name)+'</h4>'+u.topics.map(t=>'<div class="topic">'+escapeHTML(t.name)+' <small>— '+t.hours+' hr '+t.minutes+' min</small></div>').join('')+'</div>').join('');}catch(e){target.textContent='Could not load the saved syllabus.';}}
+function saveStudentSyllabus(){const text=document.getElementById('studentSyllabus').value.trim();if(!text){alert('Please enter your syllabus.');return;}const data={name:document.getElementById('studentName').value,subject:document.getElementById('studentSubject').value,units:parseUnits(text)};localStorage.setItem('syllabomatrix_student_syllabus_v1',JSON.stringify(data));document.getElementById('studentSaved').innerHTML='<div class="summary">Your syllabus has been saved on this browser. '+data.units.length+' unit(s) added.</div>';}
+function formatMinutes(n){const h=Math.floor(n/60),m=n%60;return (h?h+' hr ':'')+(m?m+' min':(!h?'0 min':''));}
+function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function downloadExcel(){const data=[['Teacher Name','Subject','Department','College Name','Unit','Topic','Date','Hours','Minutes','Total Minutes'],...rows.map(r=>[teacherMeta.teacher,teacherMeta.subject,teacherMeta.department,teacherMeta.college,r.unit,r.topic,r.date,r.hours,r.minutes,r.totalMinutes])];const csv='\uFEFF'+data.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download='SyllaboMatrix_Workload_Plan.csv';a.click();URL.revokeObjectURL(url);}
 </script>
 </body>
 </html>
